@@ -1,0 +1,175 @@
+/* ═══════════════════════════════════════════════════════════════
+   Upload Page — Layout & Hover Interactions
+   
+   Elements enhanced:
+   • Dropzone  → border glow pulse + icon color shift + scale nudge
+   • Upload items → left accent bar + background tint (mirrors dashboard list)
+   • Progress bars → smooth width transition (existing, preserved)
+   • Supported formats badge → subtle background shift on dropzone hover
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Upload Layout ───────────────────────────────────────────── */
+.upload-content > * {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ── Dropzone ────────────────────────────────────────────────── */
+.dropzone {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: var(--space-8);
+    position: relative;
+    transition:
+        border-color var(--transition-medium),
+        background-color var(--transition-medium),
+        box-shadow var(--transition-medium),
+        transform var(--transition-medium);
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+    border-color: var(--primary);
+    background-color: var(--bg-surface-hover);
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.dropzone.dragover {
+    border-color: var(--primary);
+    background-color: var(--primary-glow);
+    box-shadow: 0 0 0 4px var(--primary-glow), var(--shadow-lg);
+    transform: scale(1.01);
+}
+
+.dropzone-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ── Dropzone Icon ───────────────────────────────────────────── */
+.upload-icon {
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+    transition:
+        color var(--transition-medium),
+        transform var(--transition-medium);
+}
+
+.dropzone:hover .upload-icon,
+.dropzone:focus-visible .upload-icon,
+.dropzone.dragover .upload-icon {
+    color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.dropzone h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dropzone p {
+    color: var(--text-secondary);
+    transition: color var(--transition-medium);
+}
+
+.dropzone:hover p {
+    color: var(--text-primary);
+}
+
+/* ── Supported Formats Badge ─────────────────────────────────── */
+.supported-formats {
+    display: inline-block;
+    margin-top: var(--space-4);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background-color: var(--bg-base);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    transition: background-color var(--transition-medium);
+}
+
+.dropzone:hover .supported-formats {
+    background-color: var(--bg-surface);
+}
+
+/* ── Upload Queue ────────────────────────────────────────────── */
+.upload-progress-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-4);
+}
+
+.upload-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* ── Upload Item — hover lift ────────────────── */
+.upload-item {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    position: relative;
+    transition:
+        transform var(--transition-medium),
+        box-shadow var(--transition-medium),
+        border-color var(--transition-medium);
+    will-change: transform;
+}
+
+.upload-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+
+.upload-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.file-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.file-status {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-medium);
+}
+
+.file-status.success { color: var(--success); }
+.file-status.error { color: var(--error); }
+.file-status.uploading { color: var(--info); }
+
+/* ── Progress Bar ────────────────────────────────────────────── */
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg-base);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-bar.success { background-color: var(--success); }
+.progress-bar.error { background-color: var(--error); }
